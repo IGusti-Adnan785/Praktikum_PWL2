@@ -2,18 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['code', 'name'])]
 class Bookshelf extends Model
 {
-    use HasFactory;
+    protected $table = 'bookshelves';
+    
+    protected $fillable = [
+        'code',
+        'name',
+    ];
 
-    public function books(): HasMany
+    public function books()
     {
-        return $this->hasMany(Book::class);
+        return $this->hasMany(Book::class, 'bookshelf_id', 'id');
     }
 }

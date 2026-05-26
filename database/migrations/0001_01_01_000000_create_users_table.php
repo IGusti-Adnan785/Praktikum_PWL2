@@ -11,9 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->unsignedBigInteger('npm')->primary();
-            $table->string('username')->unique();
+       Schema::create('users', function (Blueprint $table) {
+            
+            $table->integer('npm')->primary();
+            $table->string('username');
             $table->string('first_name');
             $table->string('last_name');
             $table->string('email')->unique();
